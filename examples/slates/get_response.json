@@ -1,0 +1,36 @@
+{
+  "id": 1,
+  "name": "10 low-budget horror",
+  "created_at": "2026-12-05T21:40:38+00:00",
+  "breakeven": 2.5,
+  "films": [
+    {
+      "title": "Horror 1",
+      "budget": 5000000.0,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 1,
+      "runtime": 95.0,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 2",
+      "budget": 5000000.0,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 2,
+      "runtime": 95.0,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    }
+  ]
+}
