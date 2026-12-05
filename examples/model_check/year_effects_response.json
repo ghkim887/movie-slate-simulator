@@ -1,0 +1,26 @@
+[
+  {
+    "year": 2011,
+    "actual_over_predicted": 0.939
+  },
+  {
+    "year": 2012,
+    "actual_over_predicted": 1.331
+  },
+  {
+    "year": 2013,
+    "actual_over_predicted": 1.255
+  },
+  {
+    "year": 2014,
+    "actual_over_predicted": 1.336
+  },
+  {
+    "year": 2015,
+    "actual_over_predicted": 1.084
+  },
+  {
+    "year": 2016,
+    "actual_over_predicted": 1.214
+  }
+]

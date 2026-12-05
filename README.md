@@ -6,50 +6,116 @@ The project explores how film budgets, genres, and other pre-release attributes 
 
 ## Experiments
 
-Two standalone experiments reproduce the preliminary results below.
+Two standalone experiments explored the idea before the app was built.
 
 - [Revenue model and historical strategy experiments](experiments/prototype_finance_ideas.py)
 - [Slate simulation and model validation](experiments/prototype_slate_validation.py)
+
+They were run before the app's shared model and use slightly different setups, so a few numbers differ from the app's results below. In the prototype, the revenue model reached a log R² of 0.448 versus 0.440 for a budget-only model (0.435 in the app), and the median error on total revenue fell from about 54% for one film to 14% for 20-film slates.
 
 ## Reproduce the prototype
 
 Use Python 3.13 and install the dependencies.
 
-```powershell
+```bash
 python -m pip install -r requirements.txt
-New-Item -ItemType Directory -Force -Path data/raw
+mkdir -p data/raw
 ```
 
 Download `tmdb_5000_movies.csv` and place it in `data/raw/`. [TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata)
 
-```powershell
+```bash
 python -c "import pandas as pd; pd.read_csv('data/raw/tmdb_5000_movies.csv').to_parquet('data/raw/tmdb_5000_movies.parquet', index=False)"
 python experiments/prototype_finance_ideas.py data/raw/tmdb_5000_movies.parquet
 python experiments/prototype_slate_validation.py data/raw/tmdb_5000_movies.parquet
 ```
 
-## Preliminary findings
+## Target results
 
-The cleaned dataset contains 2,937 films. The revenue model achieved an R² of 0.448 on log revenue for 762 held-out films from 2011 to 2016, compared with 0.440 for a budget-only model. In a same-year resampling experiment, median absolute percentage error on total revenue was about 54% for one-film slates and 14% for 20-film slates. These estimates reflect the films represented in the historical dataset and the simulation assumptions.
+What the finished app should show. The model is trained on 1980–2010 films (2,175) and measured on 2011–2016 films it never saw (762). Each feature's exact numbers are in `examples/<feature>/README.md`.
+
+1. **Budget explains how big a film's revenue will be** (log R² 0.435), and the full model barely adds to that (0.448).
+2. **Budget cannot tell whether a film pays off.** Ranking slates by their risk of missing 2.5× budget, budget alone is near a coin flip (AUC 0.52), while the model's other features reach AUC 0.61.
+3. **The model's signal sharpens when films are pooled.** Among 20-film slates, the quarter the model rated safest actually failed **3.5%** of the time, versus **29.6%** for its riskiest quarter (AUC 0.74).
+4. **Pooling cuts the error on total revenue from ~55% to ~14%, but not to zero.** Films from 2012–2014 beat the model by 26–34%. That market-wide risk can't be diversified away.
+5. **Ranges are honest for single films and conservative for slates.** The 80% range contains the actual result 79% of the time for single films, and 91–93% of the time for slates.
+
+### Which feature shows what
+
+Together the features tell one story: a single film is a gamble, pooling films cuts the risk, real history agrees without any model, and the model's risk ranking holds up on films it never saw, except for market-wide swings.
+
+| Feature (owner) | What it shows | Result it supports |
+|---|---|---|
+| Film Forecast (Alex) | One $5M horror film: median $19.3M, middle 80% $1.8M–$107.4M, 38.7% chance of missing 2.5× | A single film is close to a coin flip, with a long tail |
+| Slate Simulation (Kenneth) | Ten such films: 3.2% chance of missing 2.5×; ten $25M dramas: 32.8% | Pooling cuts the risk, in the simulator |
+| Strategy Backtest (Wyatt) | Real low-budget horror slates miss 2.5× 33.4% / 5.3% / 0.1% of the time at 1 / 5 / 20 films | The same pooling effect in real 1980–2016 history, with no model: an independent check on the simulator |
+| Model Check v2 (Thanatorn) | Log R² 0.448 vs 0.435; risk-ranking AUC 0.74 vs 0.52 at 20 films; safest vs riskiest quarter 3.5% vs 29.6%; coverage 0.79–0.93; 2012–2014 year effects 1.26–1.34 | Results 1–5: the model's risk ranking is real and its ranges are honest, but market-wide risk remains |
+
+**Limitations:**
+- TMDB 5000 leans toward well-known films, so flops are under-represented.
+- Revenue is worldwide box office, not profit, and is not adjusted for inflation.
+- 2.5× break-even is a rule of thumb.
 
 ## Running the app
 
-From the repo root, after installing requirements and downloading `tmdb_5000_movies.csv` into `data/raw/`:
+Use Python 3.13. From the repo root, create a virtual environment and install the dependencies:
 
-```powershell
-python -m model_check.build data/raw/tmdb_5000_movies.csv   # trains the model, saves predictions to data/movies.db
-uvicorn api.main:app --reload                               # terminal 1: API at http://localhost:8000
-streamlit run ui/Home.py                                    # terminal 2: app at http://localhost:8501
-pytest                                                      # run all tests
+```bash
+python -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
+Download `tmdb_5000_movies.csv` into `data/raw/` (link above), then build the data, the model and the Model Check results:
+
+```bash
+python -m core.build data/raw/tmdb_5000_movies.csv
+python -m model_check.build data/raw/tmdb_5000_movies.csv
+```
+
+Run the API and the app in two terminals, then the tests:
+
+```bash
+uvicorn api.main:app --reload     # http://localhost:8000/docs
+streamlit run ui/Home.py          # http://localhost:8501
+pytest
+```
+
+## Project layout
+
+| Path | What it holds |
+|---|---|
+| `core/` | Shared foundation (modules listed below) |
+| `api/` | FastAPI app (`main.py`), one router per feature, shared TTL cache (`cache.py`) |
+| `ui/` | Streamlit entry with top navigation (`Home.py`), shared look (`layout.py`), API client (`api_client.py`), one page per feature in `pages/` |
+| `model_check/` and the other feature folders | One package per feature |
+| `tests/` | Tests; `conftest.py` trains a small synthetic model, so tests need no data download |
+| `examples/` | Real request/response pairs, target screens and the expected numbers for each feature |
+| `experiments/` | The original prototype analyses |
+
+The modules in `core/`:
+- `data.py`: cleaning
+- `features.py`: the 37 pre-release model features, with a fixed genre list
+- `schemas.py`: `FilmInput` validation
+- `db.py`: SQLite tables
+- `model.py`: revenue model and sampler
+- `uncertainty.py`: error model
+- `build.py`: build CLI
+
 ## Team features
+
+| Member | Feature | Branch | What the user can do | Tests |
+|---|---|---|---|---|
+| Kenneth | Shared core + Slate Simulation | `setup/core`, `feature/slate-sim` | Build a slate of films and simulate the whole investment | `tests/test_core.py`, `tests/test_slates.py` |
+| Alex | Film Forecast | `feature/film-forecast` | Forecast one film's revenue range and break-even risk | `tests/test_forecast.py` |
+| Wyatt | Strategy Backtest | `feature/backtest` | Compare how real historical slates of a given kind performed | `tests/test_backtest.py` |
+| Thanatorn | Model Check | `feature/model-check`, `feature/model-check-v2` | See how well the model held up on unseen films | `tests/test_model_check.py` |
 
 ### Model Check — Thanatorn Onraksa (`feature/model-check`)
 
 A page that shows how accurate the revenue model is on films it never saw.
 
-- **What the user does:** opens *Model Check* in the sidebar, picks a release year to see predicted vs. real revenue for each film, and picks slate sizes to see how the error on a slate's *total* revenue shrinks as films are added.
+- **What the user does:** opens *Model Check*, picks a release year to see predicted vs. real revenue for each film, and picks slate sizes to see how the error on a slate's *total* revenue shrinks as films are added.
 - **How it works:** `model_check/build.py` trains on 1980–2010 films, predicts 2011–2016 films, and stores the results in the `model_check_predictions` table in SQLite. Predictions are scaled by a correction factor learned from held-out training films, because a log-scale model on its own under-predicts totals. The API (`api/model_check_api.py`) reads that table and computes the metrics in `model_check/metrics.py`.
 - **Endpoints:** `GET /model-check/summary`, `GET /model-check/predictions?year=2014`, `GET /model-check/slate-error?sizes=1,5,10,20&trials=500`.
 - **Results:** the typical single film is off by about 53%, a 20-film slate total by about 14%. The model only slightly beats a budget-only baseline (R² 0.45 vs 0.43 on log revenue).

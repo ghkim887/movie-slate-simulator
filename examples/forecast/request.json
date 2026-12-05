@@ -1,0 +1,15 @@
+{
+  "title": "Untitled Horror",
+  "budget": 5000000,
+  "genres": [
+    "Horror",
+    "Thriller"
+  ],
+  "release_month": 10,
+  "runtime": 95,
+  "is_sequel": false,
+  "based_on_book": false,
+  "major_studio": false,
+  "english": true,
+  "breakeven": 2.5
+}
