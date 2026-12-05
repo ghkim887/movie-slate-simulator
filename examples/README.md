@@ -174,3 +174,5 @@ Always pass user values as `?` parameters, never by formatting them into the SQL
 | `HORROR`, `DRAMA` | Ready-made film dicts: `from tests.conftest import HORROR, DRAMA` |
 
 Because the test model is synthetic, **test properties, not the real numbers**: ordering, ranges, validation codes, saving and reading back, cache HIT/MISS, and determinism with a seed. Check the real numbers by hand against the table in your feature's README, after building the real data.
+
+To check every feature at once after building the real data, run `python scripts/check_results.py`. It prints PASS, FAIL, or TODO (not implemented yet) for each number.
