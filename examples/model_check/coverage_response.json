@@ -1,0 +1,30 @@
+[
+  {
+    "slate_size": 1,
+    "coverage_80": 0.788,
+    "median_abs_error": 0.546,
+    "predicted_fail_rate": 0.593,
+    "actual_fail_rate": 0.509
+  },
+  {
+    "slate_size": 5,
+    "coverage_80": 0.905,
+    "median_abs_error": 0.247,
+    "predicted_fail_rate": 0.451,
+    "actual_fail_rate": 0.341
+  },
+  {
+    "slate_size": 10,
+    "coverage_80": 0.908,
+    "median_abs_error": 0.191,
+    "predicted_fail_rate": 0.38,
+    "actual_fail_rate": 0.251
+  },
+  {
+    "slate_size": 20,
+    "coverage_80": 0.928,
+    "median_abs_error": 0.141,
+    "predicted_fail_rate": 0.297,
+    "actual_fail_rate": 0.149
+  }
+]

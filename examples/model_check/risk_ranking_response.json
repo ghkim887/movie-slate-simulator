@@ -1,0 +1,66 @@
+[
+  {
+    "slate_size": 1,
+    "actual_fail_rate": 0.509,
+    "model": {
+      "auc": 0.606,
+      "predicted_fail_rate": 0.593,
+      "safest_quarter_fail": 0.355,
+      "riskiest_quarter_fail": 0.573
+    },
+    "budget_only": {
+      "auc": 0.516,
+      "predicted_fail_rate": 0.565,
+      "safest_quarter_fail": 0.52,
+      "riskiest_quarter_fail": 0.517
+    }
+  },
+  {
+    "slate_size": 5,
+    "actual_fail_rate": 0.341,
+    "model": {
+      "auc": 0.665,
+      "predicted_fail_rate": 0.451,
+      "safest_quarter_fail": 0.16,
+      "riskiest_quarter_fail": 0.483
+    },
+    "budget_only": {
+      "auc": 0.493,
+      "predicted_fail_rate": 0.453,
+      "safest_quarter_fail": 0.365,
+      "riskiest_quarter_fail": 0.363
+    }
+  },
+  {
+    "slate_size": 10,
+    "actual_fail_rate": 0.251,
+    "model": {
+      "auc": 0.655,
+      "predicted_fail_rate": 0.38,
+      "safest_quarter_fail": 0.16,
+      "riskiest_quarter_fail": 0.421
+    },
+    "budget_only": {
+      "auc": 0.522,
+      "predicted_fail_rate": 0.406,
+      "safest_quarter_fail": 0.259,
+      "riskiest_quarter_fail": 0.309
+    }
+  },
+  {
+    "slate_size": 20,
+    "actual_fail_rate": 0.149,
+    "model": {
+      "auc": 0.736,
+      "predicted_fail_rate": 0.297,
+      "safest_quarter_fail": 0.035,
+      "riskiest_quarter_fail": 0.296
+    },
+    "budget_only": {
+      "auc": 0.517,
+      "predicted_fail_rate": 0.371,
+      "safest_quarter_fail": 0.179,
+      "riskiest_quarter_fail": 0.168
+    }
+  }
+]

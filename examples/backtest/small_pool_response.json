@@ -1,0 +1,21 @@
+{
+  "pool_size": 3,
+  "breakeven": 2.5,
+  "results": [
+    {
+      "k": 1,
+      "p_below_breakeven": 0.3292,
+      "median_multiple": 2.524,
+      "p10_multiple": 2.447,
+      "p90_multiple": 5.903
+    },
+    {
+      "k": 5,
+      "p_below_breakeven": 0.1258,
+      "median_multiple": 3.553,
+      "p10_multiple": 2.476,
+      "p90_multiple": 4.529
+    }
+  ],
+  "warning": "Only 3 films match, so these numbers are rough."
+}
