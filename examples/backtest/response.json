@@ -1,0 +1,31 @@
+{
+  "_headers": {
+    "X-Cache": "MISS"
+  },
+  "pool_size": 97,
+  "breakeven": 2.5,
+  "results": [
+    {
+      "k": 1,
+      "p_below_breakeven": 0.334,
+      "median_multiple": 5.113,
+      "p10_multiple": 0.273,
+      "p90_multiple": 29.776
+    },
+    {
+      "k": 5,
+      "p_below_breakeven": 0.053,
+      "median_multiple": 7.965,
+      "p10_multiple": 3.139,
+      "p90_multiple": 17.283
+    },
+    {
+      "k": 20,
+      "p_below_breakeven": 0.0008,
+      "median_multiple": 8.664,
+      "p10_multiple": 5.675,
+      "p90_multiple": 12.442
+    }
+  ],
+  "warning": null
+}

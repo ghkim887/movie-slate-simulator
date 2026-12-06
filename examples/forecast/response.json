@@ -1,0 +1,16 @@
+{
+  "forecast_id": 1,
+  "revenue": {
+    "p10": 1837603,
+    "median": 19284739,
+    "p90": 107426638
+  },
+  "multiple": {
+    "p10": 0.368,
+    "median": 3.857,
+    "p90": 21.485
+  },
+  "p_over_100m": 0.109,
+  "p_below_breakeven": 0.3867,
+  "breakeven": 2.5
+}

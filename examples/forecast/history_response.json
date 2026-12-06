@@ -1,0 +1,51 @@
+[
+  {
+    "id": 2,
+    "created_at": "2026-12-05T21:40:38+00:00",
+    "title": "Second film",
+    "revenue_p10": 8137466.0,
+    "revenue_median": 45415012.0,
+    "revenue_p90": 170855306.0,
+    "p_over_100m": 0.2434,
+    "p_below_breakeven": 0.6011,
+    "breakeven": 2.5,
+    "input": {
+      "title": "Second film",
+      "budget": 25000000.0,
+      "genres": [
+        "Drama"
+      ],
+      "release_month": 10,
+      "runtime": 120.0,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    }
+  },
+  {
+    "id": 1,
+    "created_at": "2026-12-05T21:40:38+00:00",
+    "title": "Untitled Horror",
+    "revenue_p10": 1837603.0,
+    "revenue_median": 19284739.0,
+    "revenue_p90": 107426638.0,
+    "p_over_100m": 0.109,
+    "p_below_breakeven": 0.3867,
+    "breakeven": 2.5,
+    "input": {
+      "title": "Untitled Horror",
+      "budget": 5000000.0,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 10,
+      "runtime": 95.0,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    }
+  }
+]

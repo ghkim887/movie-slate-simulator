@@ -1,4 +1,4 @@
-"""Streamlit entry point. Each teammate adds their page as a file in ui/pages/.
+"""Streamlit entry point: page setup and top navigation. Each feature adds its page here.
 
 Run from the repo root (with the API already running):
     streamlit run ui/Home.py
@@ -6,9 +6,7 @@ Run from the repo root (with the API already running):
 
 import streamlit as st
 
-st.set_page_config(page_title="Movie Slate Simulator", page_icon="🎬")
-st.title("🎬 Movie Slate Investment Simulator")
-st.write(
-    "One movie is a gamble. This app shows how much the risk drops when you "
-    "invest in a slate of 10 or 20 films instead. Pick a page in the sidebar."
-)
+st.set_page_config(page_title="Movie Slate Simulator", layout="wide", initial_sidebar_state="collapsed")
+st.navigation([
+    st.Page("pages/Model_Check.py", title="Model Check"),
+], position="top").run()

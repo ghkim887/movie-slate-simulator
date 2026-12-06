@@ -1,0 +1,14 @@
+{
+  "GET": "/backtest",
+  "query": {
+    "genres": [
+      "Horror"
+    ],
+    "min_budget": 0,
+    "max_budget": 10000000,
+    "sizes": "1,5,20",
+    "breakeven": 2.5,
+    "trials": 4000,
+    "seed": 0
+  }
+}

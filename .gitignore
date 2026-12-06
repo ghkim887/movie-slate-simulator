@@ -231,3 +231,8 @@ __marimo__/
 *.sqlite3
 *.sqlite3-shm
 *.sqlite3-wal
+
+# local environments and build outputs
+venv/
+/models/*
+!/models/.gitkeep
