@@ -40,6 +40,12 @@ def test_cleaning_keeps_only_usable_films():
     assert clean_movies(raw).id.tolist() == [1]
 
 
+def test_cleaned_films_are_in_id_order_whatever_the_file_order():
+    raw = pd.DataFrame([tmdb_row(id=i, title=f"Film {i}") for i in [42, 7, 19, 3]])
+    assert clean_movies(raw).id.tolist() == [3, 7, 19, 42]
+    assert clean_movies(raw.iloc[::-1]).equals(clean_movies(raw))
+
+
 def test_unknown_genre_and_bad_budget_rejected():
     with pytest.raises(ValidationError):
         FilmInput(**{**HORROR, "genres": ["Sci-fi"]})
