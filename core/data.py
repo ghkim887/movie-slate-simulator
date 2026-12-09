@@ -37,4 +37,5 @@ def clean_movies(df):
     df["year"] = df.date.dt.year.astype(int)
     df["month"] = df.date.dt.month.astype(int)
     df = df[df.year >= FIRST_YEAR].drop_duplicates(subset="id")
-    return df.reset_index(drop=True)
+    # Sort by TMDB id so results don't depend on the row order of the downloaded file.
+    return df.sort_values("id", kind="stable").reset_index(drop=True)
