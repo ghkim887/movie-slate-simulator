@@ -14,7 +14,7 @@ Each folder has:
 | File | What it is |
 |---|---|
 | `README.md` | The files to create, step-by-step service, API and page details, tests to write, and the numbers your feature must reproduce |
-| `*_request.json` / `*_response.json` | Real API calls and answers. Match the JSON keys exactly. A `_headers` key only records response headers; it is not part of the body. |
+| `*_request.json` / `*_response.json` | Real API calls and answers. Match the JSON keys exactly. A `_headers` key only records response headers, and a `status` key only records the HTTP status code of an error; neither is part of the body. |
 | `screen.png` | The finished page |
 
 This page covers the conventions every feature shares. Read it first, then your feature's README.
