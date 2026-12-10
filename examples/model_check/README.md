@@ -200,7 +200,7 @@ When nothing is built, return 503 with the message that tells the user to run `p
 
 - Budget explains revenue *size* but cannot tell good investments from bad ones (AUC ≈ 0.5). The model can.
 - That signal sharpens as films are pooled: the 20-film slates the model called safest failed 3.5% of the time, the riskiest 30%.
-- The 2012–2014 boom (films beat the model by 26–34%) is market-wide risk that diversification cannot remove.
+- The 2012–2014 boom (films beat the model by 25–34%) is market-wide risk that diversification cannot remove.
 
 ## Check your work
 

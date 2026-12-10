@@ -18,7 +18,7 @@ Measured on 2011–2016 films the model never saw. `scripts/check_results.py` ve
 1. **Budget explains how big a film's revenue will be** (log R² 0.435), and the full model barely adds to that (0.448).
 2. **Budget cannot tell whether a film pays off.** Ranking slates by their risk of missing 2.5× budget, budget alone is near a coin flip (AUC 0.52), while the model's other features reach AUC 0.61.
 3. **The model's signal sharpens when films are pooled.** Among 20-film slates, the quarter the model rated safest actually failed **3.5%** of the time, versus **29.6%** for its riskiest quarter (AUC 0.74).
-4. **Pooling cuts the error on total revenue from ~55% to ~14%, but not to zero.** Films from 2012–2014 beat the model by 26–34%. That market-wide risk can't be diversified away.
+4. **Pooling cuts the error on total revenue from ~55% to ~14%, but not to zero.** Films from 2012–2014 beat the model by 25–34%. That market-wide risk can't be diversified away.
 5. **Ranges are honest for single films and conservative for slates.** The 80% range contains the actual result 79% of the time for single films, and 91–93% of the time for slates.
 
 ### Which feature shows what
