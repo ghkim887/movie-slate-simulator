@@ -116,6 +116,16 @@ Each member owns one feature end to end: service, API, page and tests. Guides wi
 | Wyatt | Strategy Backtest | `feature/backtest` | Compare how real historical slates of a given kind performed | `tests/test_backtest.py` |
 | Thanatorn | Model Check | `feature/model-check`, `feature/model-check-v2` | See how well the model held up on unseen films | `tests/test_model_check.py` |
 
+### Shared core and Slate Simulation — Kenneth Kim (`setup/core`, `feature/slate-sim`, `feature/overview-results`)
+
+The shared foundation every feature builds on, the Slate Builder page, and the Overview landing page.
+
+- **What the user does:** opens *Slate Builder*, loads a preset (for example ten $5M horror films) or adds films one by one, sets the break-even multiple and the number of simulations, and runs the slate. The page shows the typical outcome, the chance of missing break-even, a bad case and the chance of losing money, with a histogram of total revenue ÷ total budget. Slates can be saved to SQLite and loaded again. *Overview* is the landing page with the headline results.
+- **How it works:** `core/` cleans the TMDB data, builds the 37 pre-release features, validates input, trains the revenue model and fits the uncertainty model. `slates/service.py` draws every film's revenue `n_sims` times with `core.model.sample_log_revenue` (one market-wide shock per simulation, shared by all films, plus a film-level error from films in the same budget band), adds up the revenue, divides by the total budget and summarizes the distribution. `scripts/check_results.py` recomputes every number we present and compares it with the expected value.
+- **Endpoints:** `POST /slates/simulate` (1–30 films, 1,000–50,000 simulations; a repeated identical request comes from the cache with `X-Cache: HIT`), `POST /slates` to save, `GET /slates` to list and `GET /slates/{id}` to load (404 for an unknown id).
+- **Results:** one $5M horror film misses 2.5× its budget 38.7% of the time; ten of them together, 3.2%. Ten $25M dramas drop from 60.1% to 32.8%, five $150M action sequels from 26.4% to 2.7%, and a mixed slate of ten sits at 10.2%. The risk never reaches zero, because the market-wide shock hits every film in a slate at once.
+- **Tests:** `tests/test_core.py` checks that the 37 features come out in the same order for training rows and for user input, that cleaning keeps only usable films and sorts them by id whatever the file order, that unknown genres and bad budgets are rejected, that the same seed gives the same draws, and that films are independent without the common shock. `tests/test_slates.py` checks that the same seed gives the same result, that pooling identical films narrows the range, that a one-film slate matches the core sampler, the slate size limits, the cache, and saving, listing and loading slates.
+
 ### Model Check — Thanatorn Onraksa (`feature/model-check`, `feature/model-check-v2`)
 
 A page that shows how well the app's shared model held up on 2011–2016 films it never saw.
