@@ -5,6 +5,7 @@ Expected requests, responses and screens for each feature, produced with the TMD
 | Folder | Feature | Owner | Branch |
 |---|---|---|---|
 | [`forecast/`](forecast/README.md) | Film Forecast | Alex | `feature/film-forecast` |
+| [`slates/`](slates/README.md) | Slate Simulation | Kenneth | `feature/slate-sim` |
 | [`backtest/`](backtest/README.md) | Strategy Backtest | Wyatt | `feature/backtest` |
 | [`model_check/`](model_check/README.md) | Model Check v2 | Thanatorn | `feature/model-check-v2` |
 

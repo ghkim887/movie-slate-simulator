@@ -1,0 +1,148 @@
+{
+  "films": [
+    {
+      "title": "Horror 1",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 1,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 2",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 2,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 3",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 3,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 4",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 4,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 5",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 6,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 6",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 8,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 7",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 9,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 8",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 10,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 9",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 10,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    },
+    {
+      "title": "Horror 10",
+      "budget": 5000000,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "release_month": 11,
+      "runtime": 95,
+      "is_sequel": false,
+      "based_on_book": false,
+      "major_studio": false,
+      "english": true
+    }
+  ],
+  "n_sims": 10000,
+  "breakeven": 2.5,
+  "include_shock": true,
+  "seed": 0
+}

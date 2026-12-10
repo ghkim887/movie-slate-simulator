@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 
 from api.forecast_api import router as forecast_router
 from api.model_check_api import router as model_check_router
+from api.slates_api import router as slates_router
 from core.features import GENRES
 from core.model import MODEL_VERSION, load_artifacts
 from core.schemas import (BREAKEVEN_DEFAULT, BREAKEVEN_MAX, BREAKEVEN_MIN, BUDGET_MAX, BUDGET_MIN,
@@ -23,6 +24,7 @@ NOT_BUILT = "The model or database has not been built yet. Run: python -m core.b
 
 app = FastAPI(title="Movie Slate Simulator API", version="1.0")
 app.include_router(forecast_router)
+app.include_router(slates_router)
 app.include_router(model_check_router)
 
 
