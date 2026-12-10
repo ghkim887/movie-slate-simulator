@@ -8,6 +8,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Movie Slate Simulator", layout="wide", initial_sidebar_state="collapsed")
 st.navigation([
+    st.Page("pages/1_Film_Forecast.py", title="Film Forecast"),
     st.Page("pages/2_Slate_Builder.py", title="Slate Builder"),
     st.Page("pages/4_Model_Check.py", title="Model Check"),
 ], position="top").run()

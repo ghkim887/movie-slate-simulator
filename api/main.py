@@ -9,6 +9,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from api.forecast_api import router as forecast_router
 from api.model_check_api import router as model_check_router
 from api.slates_api import router as slates_router
 from core.features import GENRES
@@ -22,6 +23,7 @@ log = logging.getLogger("api")
 NOT_BUILT = "The model or database has not been built yet. Run: python -m core.build data/raw/tmdb_5000_movies.csv"
 
 app = FastAPI(title="Movie Slate Simulator API", version="1.0")
+app.include_router(forecast_router)
 app.include_router(slates_router)
 app.include_router(model_check_router)
 
