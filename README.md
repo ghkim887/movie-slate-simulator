@@ -136,4 +136,20 @@ A page that shows how well the app's shared model held up on 2011–2016 films i
 - **Results:** log R² 0.448 (full) vs 0.435 (budget only) vs −0.12 (no information), so budget does most of the work for revenue size. Ranking 20-film slates by risk, the model reaches AUC 0.74 while budget alone is about a coin flip (0.52): the 20-film slates it rated safest actually missed 2.5× only 3.5% of the time, against 29.6% for the ones it rated riskiest. Pooling cuts the error on total revenue from about 54% (1 film) to about 16% (20 films), and films from 2012–2014 earned about 25–34% more than predicted, which is market-wide risk that pooling can't remove. Correction factors: ×1.41 (model), ×1.63 (budget only).
 - **Tests:** `tests/test_model_check.py` — hand-checked metrics, `quartile_fail_rates` and year effects; the slate evaluation is deterministic; `/summary` uses raw predictions; the three stored-result endpoints return what was saved; slate-error caching; input validation; 503 on every endpoint when nothing is built.
 
-<!-- Each member adds a section like the one above for their feature. -->
+### Strategy Backtest — Wyatt Bruch (`feature/backtest`)
+
+A page that checks the simulator against real history, with no model: how often did real slates of a given kind miss break-even?
+
+- **What the user does:** opens *Strategy Backtest*, sets up to three strategies (a name, any of several genres, and a budget band), picks slate sizes, the break-even multiple and the number of random slates per size. The page shows one line per strategy of the share of slates below break-even by slate size (log x axis), and a table with the median, bad case (10th percentile) and good case (90th percentile) of total revenue ÷ total budget.
+- **How it works:** `backtest/service.py` has two functions. `strategy_pool` queries SQLite (`movies` joined with `movie_genres`) for the released 1980–2016 films with any of the chosen genres and `min_budget <= budget < max_budget`, sorted by `movie_id` because films are picked by row position. `run_backtest` is a bootstrap: for each slate size k it draws `trials` slates of k films with replacement, using one seeded `numpy` generator, and computes total revenue ÷ total budget for each slate. The core model is never used, so this is an independent check on the Slate Builder.
+- **Endpoint:** `GET /backtest?genres=Horror&min_budget=0&max_budget=10000000&sizes=1,5,20&trials=4000&breakeven=2.5&seed=0`. Unknown genre or an out-of-range number (trials 500–20,000, break-even 1–5) returns 422; `min_budget >= max_budget`, bad sizes (1–6 sizes, each 1–50) or a strategy that matches no films returns 400. A pool under 30 films comes back with a "numbers are rough" warning. Responses are cached for 10 minutes; the key holds the sorted genres, both budgets, sizes, trials, break-even and seed, and the `X-Cache` header says HIT or MISS.
+- **Results** (4,000 slates per size, seed 0, share below 2.5×):
+
+  | Strategy | Pool | 1 film | 5 films | 20 films |
+  |---|---|---|---|---|
+  | Horror, under $10M | 97 | 33.4% | 5.3% | 0.1% |
+  | Action, $100M and up | 191 | 45.4% | 25.2% | 7.9% |
+  | Drama, $10M–$40M | 634 | 60.7% | 49.8% | 37.0% |
+
+  Real history shows the same pooling effect as the simulator (one $5M horror film 38.7%, ten 3.2%). Pooling only helps when the strategy beats break-even on average: horror at $40M–$100M earns a median 2.15×, so its risk rises from 58% at 1 film to 84% at 20. The low-budget horror result holds without its five biggest hits (35% → 7% → 0.1%). Two caveats: TMDB keeps the famous films (survivorship bias), and random slates mix release years, which spreads out the market-wide year swings shown in Model Check. Both mean real risk is higher than shown.
+- **Tests:** `tests/test_backtest.py` uses a six-film database that can be checked by hand. It checks that the genre and budget filters return exactly the expected films, sorted by id even when a film has two of the chosen genres; that the same seed gives the same result; that a one-film pool earning 2× misses 2.5× every time and 1.5× never; the API errors (empty pool 400, unknown genre 422, `sizes=abc` 400, `min_budget >= max_budget` 400) and the small-pool warning; and that a repeated identical request is served from the cache (`X-Cache: HIT`).
