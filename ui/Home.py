@@ -11,5 +11,6 @@ st.navigation([
     st.Page("pages/0_Overview.py", title="Overview", default=True),
     st.Page("pages/1_Film_Forecast.py", title="Film Forecast"),
     st.Page("pages/2_Slate_Builder.py", title="Slate Builder"),
+    st.Page("pages/3_Strategy_Backtest.py", title="Strategy Backtest"),
     st.Page("pages/4_Model_Check.py", title="Model Check"),
 ], position="top").run()
